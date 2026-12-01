@@ -113,7 +113,7 @@ AI 工具与工作流实践者 · GitHub 开源项目作者
 - 关注更新：[B 站](https://space.bilibili.com/491358682/upload/video) · [YouTube](https://www.youtube.com/@dqtx760/videos) · [即刻](https://web.okjike.com/u/24236868-c3e9-49ef-ab93-93a60e1a25db) · [CSDN](https://blog.csdn.net/2402_82616859?type=blog)
 - 公众号：微信搜索「大强同学」
 
-![](https://gitee.com/da-qiang-classmate/typora/raw/master/image/未命名的设计（2）.webp)
+![](./assets/readme/wechat-qr.webp)
 
 卡在安装、配置、报错，或想把 AI 接进自己的工作流，可以直接找我。
 
