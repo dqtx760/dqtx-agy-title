@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="330" viewBox="0 0 1200 330"
+     role="img" aria-labelledby="wf-title wf-desc">
+  <title id="wf-title">dqtx-agy-title 后台自动命名流程</title>
+  <desc id="wf-desc">每轮对话结束后触发 Stop Hook，按平台调用 Python 入口并在 60ms 内派生后台 Worker，调用 agy CLI 生成标题后通过双通道写回。</desc>
+
+  <rect width="1200" height="330" rx="22" fill="#0B1020"/>
+  <rect x="1" y="1" width="1198" height="328" rx="21" fill="none" stroke="#1E293B" stroke-width="2"/>
+
+  <text x="48" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="24" font-weight="700" fill="#F8FAFC">工作原理：非阻塞后台命名与双通道写回</text>
+
+  <!-- Step 1 -->
+  <g transform="translate(48 82)">
+    <rect x="0" y="0" width="240" height="196" rx="14" fill="#111933" stroke="#334155" stroke-width="1.5"/>
+    <text x="20" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" fill="#38BDF8">01 · STOP HOOK</text>
+    <text x="20" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="20" font-weight="700" fill="#F8FAFC">双平台兼容入口</text>
+    <text x="20" y="106" font-family="ui-monospace, SFMono-Regular, Menlo, sans-serif" font-size="16" fill="#CBD5E1">Win: py -3 -X utf8</text>
+    <text x="20" y="132" font-family="ui-monospace, SFMono-Regular, Menlo, sans-serif" font-size="16" fill="#CBD5E1">Mac: python3</text>
+    <text x="20" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="16" fill="#94A3B8">~60ms 派生后台进程</text>
+  </g>
+
+  <path d="M298 180 L328 180 M320 173 L328 180 L320 187" stroke="#38BDF8" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 2 -->
+  <g transform="translate(338 82)">
+    <rect x="0" y="0" width="240" height="196" rx="14" fill="#111933" stroke="#334155" stroke-width="1.5"/>
+    <text x="20" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" fill="#34D399">02 · FILTER</text>
+    <text x="20" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="20" font-weight="700" fill="#F8FAFC">主线与保护判断</text>
+    <text x="20" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="17" fill="#CBD5E1">提取最近 5 轮需求</text>
+    <text x="20" y="134" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="17" fill="#CBD5E1">跳过闲聊 / 子 Agent</text>
+    <text x="20" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="16" fill="#94A3B8">手动改名后自动锁定</text>
+  </g>
+
+  <path d="M588 180 L618 180 M610 173 L618 180 L610 187" stroke="#34D399" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 3 -->
+  <g transform="translate(628 82)">
+    <rect x="0" y="0" width="240" height="196" rx="14" fill="#111933" stroke="#334155" stroke-width="1.5"/>
+    <text x="20" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" fill="#A78BFA">03 · AGY CLI</text>
+    <text x="20" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="20" font-weight="700" fill="#F8FAFC">轻量独立模型</text>
+    <text x="20" y="106" font-family="ui-monospace, SFMono-Regular, Menlo, sans-serif" font-size="16" fill="#CBD5E1">Gemini 4 Hydrogen</text>
+    <text x="20" y="134" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="17" fill="#CBD5E1">自动探测 agy.exe</text>
+    <text x="20" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="16" fill="#94A3B8">独立统计 Token 用量</text>
+  </g>
+
+  <path d="M878 180 L908 180 M900 173 L908 180 L900 187" stroke="#A78BFA" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 4 -->
+  <g transform="translate(918 82)">
+    <rect x="0" y="0" width="234" height="196" rx="14" fill="#111933" stroke="#334155" stroke-width="1.5"/>
+    <text x="20" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" fill="#FBBF24">04 · WRITEBACK</text>
+    <text x="20" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="20" font-weight="700" fill="#F8FAFC">双通道写回</text>
+    <text x="20" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="17" fill="#CBD5E1">优先 RPC 实时热刷新</text>
+    <text x="20" y="134" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="17" fill="#CBD5E1">兜底原子写 .pbtxt</text>
+    <text x="20" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="16" fill="#94A3B8">读回校验防止覆盖</text>
+  </g>
+</svg>

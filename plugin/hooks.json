@@ -1,0 +1,11 @@
+{
+  "dqtx-agy-title": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "py -3 -X utf8 ./scripts/oil_agy_title.py hook",
+        "timeout": 10
+      }
+    ]
+  }
+}
